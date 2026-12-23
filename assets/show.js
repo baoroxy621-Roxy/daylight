@@ -2,7 +2,12 @@
 const stageEl=document.getElementById('stage'),screenEl=document.getElementById('scene'),over=document.getElementById('overlay'),msg=document.getElementById('tip');
 let pg=1,step=0,extra=0,paused=false,muted=false,media=null,mode='',pending=[],origin=0,totalPause=0,pauseAt=0,started=false,prevAt=-1e3,frozen=0,timeout=0,lock=0;
 let warm=[],preVideo=null;
-function fit(){let f=Math.min(innerWidth/1920,innerHeight/1080);stageEl.style.transform='translate('+((innerWidth-1920*f)/2)+'px,'+((innerHeight-1080*f)/2)+'px) scale('+f+')'}
+function fit(){
+ const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
+ const f=Math.min(w/1920,h/1080);
+ stageEl.style.transform='translate('+((w-1920*f)/2)+'px,'+((h-1080*f)/2)+'px) scale('+f+')';
+}
+window.visualViewport?.addEventListener('resize',fit);
 addEventListener('resize',fit);fit();
 function flash(s){clearTimeout(timeout);msg.textContent=s;msg.hidden=false;timeout=setTimeout(()=>msg.hidden=true,1050)}
 function wait(ms,fn){pending.push({due:performance.now()+ms,fn})}

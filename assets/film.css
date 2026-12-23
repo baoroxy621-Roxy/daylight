@@ -107,3 +107,6 @@ section[data-scene="26"]::before{background-color:#211b16;transform:scaleX(-1);b
 @keyframes classLight{from{mask-position:0% 0}to{mask-position:100% 0}}
 #scene [data-listen]{position:absolute;right:105px;top:682px;padding:12px 6px;background:none;border:0;cursor:pointer;color:#ffedc6;font:35px/1.4 h,sans-serif;text-shadow:0 2px 9px #160f09,0 1px 22px #000}
 #scene [data-listen]:hover,#scene [data-listen]:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:10px}
+
+html,body{margin:0;width:100%;height:100%;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{position:fixed;inset:0;touch-action:manipulation}
