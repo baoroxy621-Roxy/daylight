@@ -36,7 +36,14 @@ function play(src,poster,done){
  v.play().catch(()=>{if(v===media&&v.error===null){stopMedia();if(done)done();flash('播放被拦截，按 R 重播')}})
 }
 // P30. Keep the sound source outside the two interchangeable picture plates.
-let stationFailed=false;
+let stationFailed=false,stationPreview=null;
+function prepareStation(){
+ if(pg!==29&&pg!==30){stationPreview=null;return}
+ if(stationPreview||media||step&&pg===30)return;
+ stationPreview=document.createElement('audio');
+ stationPreview.preload='auto';
+ stationPreview.src='media/Station.m4a'
+}
 function listenLabel(){
  const old=screenEl.querySelector('[data-listen]');if(old)old.remove();
  if(pg!==30||media&&!muted)return;
@@ -46,7 +53,7 @@ function listenLabel(){
  screenEl.append(button)
 }
 function playStation(){
- const v=media=document.createElement('audio');
+ const v=media=stationPreview||document.createElement('audio');stationPreview=null;
  v.preload='auto';v.hidden=true;document.body.append(v);
  listenLabel();
  function fail(){
@@ -59,17 +66,17 @@ function playStation(){
   const url='media/Station.'+file;
   const retry=()=>{
    if(media!==v||activeFile!==file)return;
-   if(file==='wav')attempt('m4a');else fail()
+   if(file==='m4a')attempt('wav');else fail()
   };
-  v.onerror=retry;v.src=url;
-  setTimeout(()=>{if(media===v&&!paused&&v.currentTime===0&&v.readyState<2)retry()},4000);
+  v.onerror=retry;if(v.error||v.getAttribute('src')!==url)v.src=url;
+  setTimeout(()=>{if(media===v&&!paused&&v.currentTime===0&&v.readyState<2)retry()},25000);
   v.play().catch(err=>{
    if(media!==v||activeFile!==file||err.name==='AbortError')return;
    if(err.name==='NotAllowedError')fail();else retry()
   })
  }
  v.onended=()=>{if(media===v){stopMedia();extra=1;draw(true)}};
- attempt('wav');
+ attempt('m4a');
  function sync(){
   if(media!==v)return;
   if(v.currentTime>=2.5&&!extra){extra=1;draw()}
@@ -84,6 +91,7 @@ function draw(final=false){
  if(final)settle();
 }
 function warmup(){
+ prepareStation();
  warm=[];if(pg>=35)return;
  const set=new Set([keyart[pg],...({5:['night','day'],10:['letter','closed'],11:['closed','openclass'],12:['labEnd'],14:['pipe'],17:['shelter','mom','shadow','hand','present','windowsday','flats'],21:['lin','jing','table'],22:['P23.png'],23:['arc0','arc1','arc2'],27:['cine280start','cine280end','cine281start','cine281end','cine282start','cine282end'],29:['bed','pipe'],30:['P31.png'],32:['flats','mom']}[pg]||[])]);
  for(let id of set){let i=new Image();i.src='assets/'+id+(id.includes('.')?'':'.jpg');warm.push(i)}
