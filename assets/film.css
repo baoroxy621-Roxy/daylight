@@ -1,0 +1,109 @@
+@font-face{font-family:s;src:url(RiverSong.woff2)}
+@font-face{font-family:h;src:url(RiverHei.woff2)}
+@font-face{font-family:n;src:url(RiverNarrow.woff2)}
+:root{--dark:#231f1a;--paper:#f6eedf;--red:#a13d2d;--gold:#f5d69b;--teal:#456461;--ease:cubic-bezier(.26,.72,.18,1)}
+*{margin:0;box-sizing:border-box;font-synthesis:none}
+body{background:#000;overflow:hidden;color:var(--paper);user-select:none;font:36px/1.52 h,sans-serif}
+#stage,#scene,section,.full,video{position:absolute;width:1920px;height:1080px;overflow:hidden;inset:0}
+#stage{transform-origin:0 0;cursor:none;background:var(--dark)}
+section{background:var(--dark)}
+.light{background:var(--paper);color:var(--dark)}
+img,video{object-fit:cover;display:block}
+div,img,svg{position:absolute}
+svg{overflow:visible}
+.t{white-space:nowrap;line-height:1.45}
+.song{font-family:s,serif;line-height:1.3}
+.num{font-family:n,h;line-height:1.04;font-variant-numeric:tabular-nums}
+.ink{color:var(--dark)}.red{color:var(--red)}.gold{color:var(--gold)}.muted{color:var(--teal)}
+.sh{filter:drop-shadow(0 3px 8px #061312cc)}
+.rise{animation:appear .78s ease both}
+.flow{animation:flow 1.65s linear 3}
+@keyframes flow{to{stroke-dashoffset:-64}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes cover{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes curtain{from{transform:translateX(-90%)}to{transform:translateX(0)}}
+@keyframes passage{from{filter:brightness(2.3) saturate(.5)}to{filter:none}}
+@keyframes dissolve{from{opacity:1}to{opacity:0}}
+@keyframes swing{from{transform:rotateX(77deg)}to{transform:rotateX(0)}}
+@keyframes ascent{from{transform:translateY(240px) scale(1.38)}to{transform:none}}
+@keyframes into{from{transform:scale(1)}to{transform:scale(1.095)}}
+@keyframes shade{from{clip-path:polygon(-45% 0,-25% 0,0% 100%,-45% 100%)}to{clip-path:polygon(-45% 0,100% 0,125% 100%,-45% 100%)}}
+@keyframes dots{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes heat{from{transform:skewX(-.11deg) translate(1px,.6px)}to{transform:skewX(.11deg) translate(-1px,-.6px)}}
+#overlay{inset:0;background:#211d19;padding:56px 96px;cursor:auto;z-index:10}
+#overlay button{color:var(--paper);background:none;border:none;font:26px h;cursor:pointer;text-align:left}
+#overlay button:hover,#overlay button.sel{color:var(--gold);outline:3px solid var(--gold)}
+#overlay img{position:static;width:225px;height:128px}
+#tip{right:60px;bottom:55px;font-size:28px;background:#2c251deb;padding:10px 28px;z-index:20}
+.paused *{animation-play-state:paused!important}
+
+@keyframes gather{0%{clip-path:inset(0)}0%{opacity:1}60%{opacity:.9}100%{clip-path:inset(0 100% 0 0);opacity:0}}
+@keyframes busMask{0%,41%{opacity:0}47%,91%{opacity:1}100%{opacity:0}}
+@keyframes windowlight{from{opacity:0}to{opacity:.76}}
+@keyframes travel{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes dawn{from{clip-path:polygon(-30% 0,0 0,-25% 100%,-30% 100%)}to{clip-path:polygon(-30% 0,130% 0,105% 100%,-30% 100%)}}
+@keyframes pageTurn{from{transform:perspective(2700px) rotateY(0)}81%{opacity:1}to{transform:perspective(2700px) rotateY(90deg);opacity:0}}
+@keyframes trace{0%{transform:translateX(-35px);opacity:.08}to{transform:none;opacity:1}}
+@keyframes iris{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(80% at 50% 50%)}}
+@keyframes soften{0%{filter:brightness(.38) saturate(.4)}100%{filter:none}}
+@keyframes hang{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes clothPass{0%{clip-path:polygon(-22% 0,0 0,-20% 100%,-22% 100%)}65%{clip-path:polygon(-22% 0,80% 0,57% 100%,-22% 100%)}100%{clip-path:polygon(-22% 0,128% 0,104% 100%,-22% 100%)}}
+@keyframes cut{0%,91%{opacity:1}100%{opacity:0}}
+@keyframes hinge{from{transform:perspective(2000px) rotateX(-88deg)}to{transform:none}}
+@keyframes meter{from{transform:scaleX(1)}to{transform:scaleX(var(--end))}}
+@keyframes pull{from{transform:translateX(var(--dx))}to{transform:none}}
+@keyframes hold{0%,92%{opacity:1}100%{opacity:0}}
+@keyframes sight{0%,65%{opacity:0}100%{opacity:1}}
+@property --edge{syntax:"<percentage>";inherits:false;initial-value:-7%}
+@keyframes fabric{0%{--edge:-7%}64%{--edge:64%}100%{--edge:107%}}
+
+@keyframes inkIn{0%{opacity:.03;filter:blur(4px)}100%{opacity:.94;filter:none}}
+@keyframes develop{from{opacity:0}to{opacity:1}}
+@keyframes measure{0%{transform:scaleX(0)}100%{transform:none}}
+@keyframes cross{from{transform:translateX(var(--x))}to{transform:none}}
+@keyframes coast{from{transform:translateX(var(--x)) rotate(var(--r))}to{transform:rotate(var(--r))}}
+@keyframes drape{0%{clip-path:polygon(0 0,89% 0,100% 100%,0 100%)}100%{clip-path:polygon(0 0,0 0,0 100%,0 100%)}}
+
+
+/* 光落在纸上，夜色留在窗边。目标是让静止的底图独立于所有动画和文本。 */
+:root {
+ --room:url("afterhours.png");
+
+ --page:url("throughglass.png");
+}
+.windowPaper, section[data-scene="24"]::before, section:is([data-scene="9"],[data-scene="16"][data-beat="3"],[data-scene="25"],[data-scene="26"],[data-scene="28"],[data-scene="33"])::before {
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:var(--page) center / cover no-repeat;
+ transform:var(--place,none);filter:blur(var(--soft,0px)) saturate(var(--hueWeight,.64));
+ opacity:var(--amount,.86);mask-image:var(--light,none);
+}
+section:is([data-scene="9"],[data-scene="16"][data-beat="3"],[data-scene="25"],[data-scene="26"],[data-scene="28"],[data-scene="33"])::before {
+ background-image:var(--room);background-color:#201c17;--hueWeight:.8;
+}
+section:is([data-scene="9"],[data-scene="16"][data-beat="3"]) { --amount:.81;--soft:2.1px;--light:linear-gradient(175deg,#000b 5%,#000a 46%,#0008 72%,#000); }
+section[data-scene="25"] {--amount:.94;--place:scale(-1,-1);--soft:1.6px;--light:linear-gradient(to top,#0009,black 25%)}
+section[data-scene="26"] {--amount:.94;--place:scaleX(-1);--light:linear-gradient(0deg,#0004,black 48%,#0006 78%);--soft:1px}
+section[data-scene="28"] {--amount:.74;--soft:1.4px;--light:linear-gradient(90deg,black 45%,#0009 90%,#000e)}
+section[data-scene="33"] {--amount:.97;--light:linear-gradient(115deg,black 48%,#000b 82%,black)}
+section[data-scene="8"] {--place:scaleY(-1);--light:linear-gradient(90deg,black 23%,#0008 80%,#000b)}
+section[data-scene="16"]:not([data-beat="0"],[data-beat="3"]) {--place:scaleX(-1);--amount:.78}
+section:is([data-scene="15"],[data-scene="16"][data-beat="0"],[data-scene="17"],[data-scene="29"],[data-scene="34"]) {--soft:.85px;--light:linear-gradient(180deg,black 0%,#000a 42%,#000e 88%)}
+section[data-scene="20"] {--place:scaleX(-1);--amount:.7}
+section[data-scene="21"] {--amount:.88;--light:linear-gradient(166deg,#0008,#000b 40%,black)}
+section[data-scene="32"] {--amount:.82;--place:scaleY(-1);--light:linear-gradient(90deg,black 23%,#0008 80%,#000b)}
+#overlay{background:linear-gradient(#17130fad,#17130fd1),var(--room) center/cover;}
+
+section[data-scene="24"] {--amount:.74;--soft:1px;--light:linear-gradient(90deg,#000e,black 46%,#0007 83%,#000b)}
+section[data-scene="26"]::before{background-color:#211b16;transform:scaleX(-1);background-position:right 175px;background-size:100% 100%;mask-image:linear-gradient(0deg,#0002,black 49%,#0000 83%)}
+
+@font-face{font-family:pen;src:url(RiverNotebook.woff2) format("woff2");font-display:swap}
+@font-face{font-family:brush;src:url(RiverCast.woff2) format("woff2");font-display:swap}
+@font-face{font-family:inkpen;src:url(RiverLetter.woff2) format("woff2");font-display:swap}
+.pen{font-family:pen,s,serif;line-height:1.35;-webkit-text-stroke:.012em}
+.brush{font-family:brush,s,serif;line-height:1.25}
+.inkpen{font-family:inkpen,s,serif;line-height:1.34;-webkit-text-stroke:.009em}
+
+@keyframes classLight{from{mask-position:0% 0}to{mask-position:100% 0}}
+#scene [data-listen]{position:absolute;right:105px;top:682px;padding:12px 6px;background:none;border:0;cursor:pointer;color:#ffedc6;font:35px/1.4 h,sans-serif;text-shadow:0 2px 9px #160f09,0 1px 22px #000}
+#scene [data-listen]:hover,#scene [data-listen]:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:10px}
